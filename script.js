@@ -1,29 +1,15 @@
 
-/* =============================================
-   SCRIPT.JS — Portafolio Personal
-   Interacciones implementadas:
-   1. Modo claro / oscuro
-   2. Navbar scroll + menú mobile
-   3. Formulario de contacto con validación
-   4. Modales de proyectos
-   5. Animaciones reveal al hacer scroll
-   6. Año dinámico en footer
-   7. Efectos hover en skill tags
-   8. Smooth scroll
-   9. Navbar activa según sección visible
-   ============================================= */
-
-
 // ============================================
-// 1. MODO CLARO / OSCURO
+//  MODO CLARO / OSCURO
 // ============================================
 const themeToggle = document.getElementById('themeToggle');
 const html = document.documentElement;
 
-// Cargar tema guardado (o dark por defecto)
+// Carga el tema guardado en el navegador (por defecto: dark)
 const savedTheme = localStorage.getItem('theme') || 'dark';
 html.setAttribute('data-theme', savedTheme);
 
+// Alterna entre tema claro y oscuro y guarda la preferencia
 themeToggle.addEventListener('click', () => {
   const current = html.getAttribute('data-theme');
   const next = current === 'dark' ? 'light' : 'dark';
@@ -33,13 +19,13 @@ themeToggle.addEventListener('click', () => {
 
 
 // ============================================
-// 2. NAVBAR: scroll + menú mobile
+//  NAVBAR: scroll + menú mobile
 // ============================================
 const navbar = document.getElementById('navbar');
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
 
-// Efecto al hacer scroll
+// Reduce el navbar cuando el usuario baja la página
 window.addEventListener('scroll', () => {
   if (window.scrollY > 50) {
     navbar.classList.add('scrolled');
@@ -48,7 +34,7 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// Toggle menú mobile + animación hamburguesa → X
+// Abre/cierra menú móvil y anima el ícono hamburguesa a "X"
 menuBtn.addEventListener('click', () => {
   const isOpen = mobileMenu.classList.toggle('open');
   const spans = menuBtn.querySelectorAll('span');
@@ -64,7 +50,7 @@ menuBtn.addEventListener('click', () => {
   }
 });
 
-// Cerrar menú mobile al hacer click en un link
+// Cierra el menú móvil al seleccionar una opción
 document.querySelectorAll('.mobile-link').forEach(link => {
   link.addEventListener('click', () => {
     mobileMenu.classList.remove('open');
@@ -77,111 +63,16 @@ document.querySelectorAll('.mobile-link').forEach(link => {
 });
 
 
-// ============================================
-// 3. FORMULARIO DE CONTACTO CON VALIDACIÓN
-// ============================================
-const contactForm = document.getElementById('contactForm');
-
-// Mostrar error en un campo
-function showError(fieldId, errorId, message) {
-  const field = document.getElementById(fieldId);
-  const error = document.getElementById(errorId);
-  field.classList.add('error');
-  error.textContent = message;
-  error.classList.add('visible');
-}
-
-// Limpiar error de un campo
-function clearError(fieldId, errorId) {
-  const field = document.getElementById(fieldId);
-  const error = document.getElementById(errorId);
-  field.classList.remove('error');
-  error.textContent = '';
-  error.classList.remove('visible');
-}
-
-// Validación en tiempo real mientras el usuario escribe
-document.getElementById('name').addEventListener('input', function () {
-  if (this.value.trim().length >= 2) clearError('name', 'nameError');
-});
-
-document.getElementById('email').addEventListener('input', function () {
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.value)) clearError('email', 'emailError');
-});
-
-document.getElementById('subject').addEventListener('input', function () {
-  if (this.value.trim().length >= 3) clearError('subject', 'subjectError');
-});
-
-document.getElementById('message').addEventListener('input', function () {
-  if (this.value.trim().length >= 10) clearError('message', 'messageError');
-});
-
-// Validación al enviar
-contactForm.addEventListener('submit', function (e) {
-  e.preventDefault();
-
-  const name    = document.getElementById('name').value.trim();
-  const email   = document.getElementById('email').value.trim();
-  const subject = document.getElementById('subject').value.trim();
-  const message = document.getElementById('message').value.trim();
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  let hasErrors = false;
-
-  // Limpiar todos los errores previos
-  ['name', 'email', 'subject', 'message'].forEach(id => {
-    clearError(id, id + 'Error');
-  });
-
-  // Validar cada campo
-  if (name.length < 2) {
-    showError('name', 'nameError', 'El nombre debe tener al menos 2 caracteres.');
-    hasErrors = true;
-  }
-
-  if (!emailRegex.test(email)) {
-    showError('email', 'emailError', 'Ingresa un correo electrónico válido.');
-    hasErrors = true;
-  }
-
-  if (subject.length < 3) {
-    showError('subject', 'subjectError', 'El asunto debe tener al menos 3 caracteres.');
-    hasErrors = true;
-  }
-
-  if (message.length < 10) {
-    showError('message', 'messageError', 'El mensaje debe tener al menos 10 caracteres.');
-    hasErrors = true;
-  }
-
-  if (hasErrors) return;
-
-  // Simular envío (aquí conectarías con un backend o EmailJS)
-  const submitBtn   = document.getElementById('submitBtn');
-  const formSuccess = document.getElementById('formSuccess');
-
-  submitBtn.disabled = true;
-  submitBtn.querySelector('span').textContent = 'Enviando...';
-
-  setTimeout(() => {
-    contactForm.reset();
-    submitBtn.disabled = false;
-    submitBtn.querySelector('span').textContent = 'Enviar Mensaje';
-    formSuccess.style.display = 'block';
-    setTimeout(() => { formSuccess.style.display = 'none'; }, 5000);
-  }, 1200);
-});
-
 
 // ============================================
-// 4. MODALES DE PROYECTOS
+// . MODALES DE PROYECTOS
 // ============================================
 function openModal(id) {
   const modal = document.getElementById(id);
   if (!modal) return;
+  // Bloquea scroll de fondo para enfocar la lectura del modal
   modal.classList.add('open');
-  document.body.style.overflow = 'hidden'; // evitar scroll del fondo
+  document.body.style.overflow = 'hidden';
 }
 
 function closeModal(id) {
@@ -191,7 +82,7 @@ function closeModal(id) {
   document.body.style.overflow = '';
 }
 
-// Cerrar modal con tecla ESC
+// Permite cerrar cualquier modal abierto con tecla Escape
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     document.querySelectorAll('.modal-overlay.open').forEach(m => {
@@ -203,25 +94,25 @@ document.addEventListener('keydown', (e) => {
 
 
 // ============================================
-// 5. ANIMACIONES REVEAL AL HACER SCROLL
+//  ANIMACIONES REVEAL AL HACER SCROLL
 // ============================================
 const revealElements = document.querySelectorAll(
-  '.timeline-item, .skill-category, .project-card, .language-card, .contact-item, .section-header'
+  '.timeline-item, .skill-category, .project-card, .language-card, .contact-method, .contact-note, .section-header'
 );
 
-// Agregar clase inicial a todos los elementos a revelar
+// Estado inicial: oculto con transición; se vuelve visible al entrar en viewport
 revealElements.forEach(el => el.classList.add('reveal'));
 
-// Observar cada elemento
+// IntersectionObserver mejora rendimiento frente a escuchar scroll en cada frame
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
-        // Efecto escalonado: cada elemento aparece un poco después del anterior
+        // Efecto escalonado para que no aparezcan todos al mismo tiempo
         setTimeout(() => {
           entry.target.classList.add('visible');
         }, (i % 4) * 80);
-        observer.unobserve(entry.target); // dejar de observar una vez visible
+        observer.unobserve(entry.target); // evita trabajo extra luego de mostrarse
       }
     });
   },
@@ -232,17 +123,19 @@ revealElements.forEach(el => observer.observe(el));
 
 
 // ============================================
-// 6. AÑO DINÁMICO EN FOOTER
+//  AÑO DINÁMICO EN FOOTER
 // ============================================
 const footerYear = document.getElementById('footerYear');
 if (footerYear) {
+  // Evita actualizar manualmente el año en cada cambio de calendario
   footerYear.textContent = new Date().getFullYear();
 }
 
 
 // ============================================
-// 7. EFECTOS HOVER EN SKILL TAGS (refuerzo JS)
+//  EFECTOS HOVER EN SKILL TAGS (refuerzo JS)
 // ============================================
+// Refuerza el hover visual en navegadores con diferencias de render CSS.
 document.querySelectorAll('.skill-tag').forEach(tag => {
   tag.addEventListener('mouseenter', function () {
     this.style.transform = 'translateY(-2px) scale(1.05)';
@@ -254,8 +147,9 @@ document.querySelectorAll('.skill-tag').forEach(tag => {
 
 
 // ============================================
-// 8. SMOOTH SCROLL PARA LINKS INTERNOS
+//  SMOOTH SCROLL PARA LINKS INTERNOS
 // ============================================
+// Hace navegación suave entre secciones y compensa el alto del navbar fijo.
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
     const target = document.querySelector(this.getAttribute('href'));
@@ -270,8 +164,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 
 // ============================================
-// 9. NAVBAR ACTIVA SEGÚN SECCIÓN VISIBLE
+//  NAVBAR ACTIVA SEGÚN SECCIÓN VISIBLE
 // ============================================
+// Marca el enlace de la sección actual para orientar al usuario.
 const sections = document.querySelectorAll('section[id]');
 const navLinksAll = document.querySelectorAll('.nav-links a');
 
