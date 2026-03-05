@@ -60,5 +60,5 @@ En `script.js` se implementan:
 **Naila Torres Perez**
 
 - GitHub: [naila25](https://github.com/naila25)
-- LinkedIn: actualizable desde `index.html`
+
 
